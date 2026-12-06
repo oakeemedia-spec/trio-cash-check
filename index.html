@@ -181,7 +181,7 @@ footer b{color:var(--ink-soft);font-weight:600}
     </div>
     <div class="field">
       <label for="saved">Saved off the top<span class="hint">taken out before the owners split anything</span></label>
-      <span class="box"><input id="saved" class="pct" type="text" inputmode="decimal" value="50" autocomplete="off"><span class="cur">%</span></span>
+      <span class="box"><input id="saved" class="pct" type="text" inputmode="decimal" value="35" autocomplete="off"><span class="cur">%</span></span>
     </div>
   </div>
 
@@ -274,7 +274,7 @@ footer b{color:var(--ink-soft);font-weight:600}
   /* The Sunday job rewrites the next line every week and pushes it up, so the
      page is already showing last week before anyone types anything. Leave the
      markers alone - that is how the script finds the line. */
-  /*LATEST*/ var LATEST = { weekend: "2026-12-05", net: "10283.74", payroll: "14801.86", tax: "1132.34", uitax: "24.58", bout: "152.99", bmargin: "0.5", bconfirmed: "no", costs: "3118.23", costsreal: "no" }; /*ENDLATEST*/
+  /*LATEST*/ var LATEST = { weekend: "2026-12-05", net: "10283.74", payroll: "14801.86", tax: "1132.34", uitax: "24.58", bout: "152.99", bmargin: "0.5", bconfirmed: "no", costs: "3118.23", costsreal: "no", saved: "35" }; /*ENDLATEST*/
 
   var STORE = "trio-weeks";
   var FIELDS = ["weekend","net","payroll","tax","uitax","bout","costs","saved","bank","p-ashley","p-brenna","p-caylan",
@@ -525,6 +525,9 @@ footer b{color:var(--ink-soft);font-weight:600}
     el.tax.value = LATEST.tax || "";
     el.uitax.value = LATEST.uitax || "";
     el.bout.value = LATEST.bout || "";
+    // The savings rate lives in 'split rule.txt' on the salon's machine and is
+    // published with the week, so changing it there changes it here too.
+    if (LATEST.saved) el.saved.value = LATEST.saved;
     el.costs.value = LATEST.costs || "";
     el.bank.value = "";
   } else if (!newest) {
