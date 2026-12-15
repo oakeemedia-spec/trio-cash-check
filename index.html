@@ -211,7 +211,7 @@ footer b{color:var(--ink-soft);font-weight:600}
   </div>
 
   <div class="panel" id="bout-panel">
-    <h2>The boutique<span class="sub">half saved, then Brenna 65% and the business 35%</span></h2>
+    <h2>The boutique<span class="sub">stock cost comes off, then Brenna 65% and the business 35%</span></h2>
     <div class="line"><span class="lab">Boutique sales</span><span class="val" id="b-sales">&mdash;</span></div>
     <div class="line"><span class="lab">Less the cost of the stock sold</span><span class="val" id="b-cost">&mdash;</span></div>
     <div class="line"><span class="lab"><b>Boutique profit</b></span><span class="val" id="b-profit">&mdash;</span></div>
@@ -225,8 +225,7 @@ footer b{color:var(--ink-soft);font-weight:600}
       <span class="pay" id="b-kept">&mdash;</span></div>
     <div class="owner tot"><span class="nm">Paid out to Brenna</span><span class="pay" id="b-total">&mdash;</span></div>
     <p class="note-small" id="b-note">The cost of the stock sold replaces what went out. The share kept back is
-      profit nobody draws, and it is what pays for growing the boutique. Half the
-      profit is put by before either share is worked out.</p>
+      profit nobody draws, and it is what pays for growing the boutique.</p>
     <p class="warn" id="b-warn"></p>
   </div>
 
@@ -277,7 +276,7 @@ footer b{color:var(--ink-soft);font-weight:600}
   /* The Sunday job rewrites the next line every week and pushes it up, so the
      page is already showing last week before anyone types anything. Leave the
      markers alone - that is how the script finds the line. */
-  /*LATEST*/ var LATEST = { weekend: "2026-12-12", net: "12013.48", payroll: "16700.52", tax: "1277.59", uitax: "57.81", bout: "124.20", bmargin: "0.5", bconfirmed: "no", costs: "3118.23", costsreal: "no", saved: "35", bsaved: "0.5" }; /*ENDLATEST*/
+  /*LATEST*/ var LATEST = { weekend: "2026-12-12", net: "12013.48", payroll: "16700.52", tax: "1277.59", uitax: "57.81", bout: "124.20", bmargin: "0.5", bconfirmed: "no", costs: "3118.23", costsreal: "no", saved: "35", bsaved: "0" }; /*ENDLATEST*/
 
   var STORE = "trio-weeks";
   var FIELDS = ["weekend","net","payroll","tax","uitax","bout","costs","saved","bank","p-ashley","p-brenna","p-caylan",
@@ -448,15 +447,20 @@ footer b{color:var(--ink-soft);font-weight:600}
     var r2 = function (x) { return Math.round((x + Number.EPSILON) * 100) / 100; };
     // Half the profit is put by first. Brenna and the business then divide
     // what is left, and the business share simply stays in the account.
-    var bSavePct = (LATEST.bsaved === undefined ? 0.5 : parseFloat(LATEST.bsaved));
+    var bSavePct = (LATEST.bsaved === undefined ? 0 : parseFloat(LATEST.bsaved));
     if (!(bSavePct >= 0 && bSavePct <= 1)) bSavePct = 0.5;
     var profit = r2(sales * margin);
     var bSaved = r2(profit * bSavePct), pool = r2(profit - bSaved);
     el["b-sales"].textContent = cash(sales);
     el["b-cost"].textContent = cash(-(sales - profit));
     el["b-profit"].textContent = cash(profit);
+    // Only shown in a week that actually has a savings step. There is none at
+    // the moment: the 50% held back is the cost of the stock, not savings.
     el["b-saved"].textContent = cash(-bSaved);
     el["b-rest"].textContent = cash(pool);
+    var hide = bSaved === 0 ? "none" : "";
+    el["b-saved"].parentNode.style.display = hide;
+    el["b-rest"].parentNode.style.display = hide;
     var sh = { brenna: num(el["b-pct-brenna"]) || 0,
                kept: num(el["b-pct-kept"]) || 0 };
     var sum = sh.brenna + sh.kept;
